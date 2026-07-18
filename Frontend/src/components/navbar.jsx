@@ -18,7 +18,7 @@ const Sidebar = ({ currentUser }) => {
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('username');
-    window.location.href = '/login';
+   navigate('/login');
   };
 
   return (
