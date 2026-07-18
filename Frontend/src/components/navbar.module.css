@@ -147,41 +147,45 @@
 /* =========================================
    RESPONSIVE DESIGN (Mobile Phones)
    ========================================= */
+/* =========================================
+   RESPONSIVE DESIGN (Mobile Phones)
+   ========================================= */
 @media (max-width: 768px) {
   .sidebar {
-    width: 50px; /* Thinner for mobile to give the feed more room */
+    width: 70px;              /* narrow sidebar */
     padding: 15px 5px;
+    align-items: center;
   }
 
+  /* Keep brand readable but smaller */
   .brand {
-    font-size: 1rem; /* Smaller logo */
-    margin-bottom: 30px;
+    font-size: 0.5rem;          /* smaller size */
+    margin-bottom: 20px;
+    text-align: center;
+    white-space: nowrap;      /* prevents collapsing into "S" */
   }
 
+  /* Compact nav items */
   .navItem {
     padding: 10px;
     margin-bottom: 12px;
+    justify-content: center;
   }
-  
+
+  /* Hide text labels, keep only icons */
+  .navText,
+  .profileBox span {
+    display: none !important;
+  }
+
+  /* Profile box adapts */
   .profileBox {
     padding: 10px 5px;
     justify-content: center;
   }
 
-  /* Strictly hide the name next to the avatar and nav text on mobile */
-  .profileBox span, 
-  .navText {
-    display: none !important;
-  }
-  
-  /* Disable the slide effect on mobile so it doesn't look glitchy when tapped */
+  /* Disable hover slide effect on mobile */
   .navItem:hover {
-    transform: none; 
+    transform: none;
   }
-}
-
-/* Animation to smoothly reveal text when expanding */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
