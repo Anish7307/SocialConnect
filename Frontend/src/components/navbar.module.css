@@ -1,0 +1,187 @@
+/* --- Glassmorphism Sidebar --- */
+.sidebar {
+  color: black;
+  width: 220px; /* Changed from 20% to fixed width for better predictability */
+  height: 100vh;
+  padding: 20px;
+  /* Deep glass effect */
+  background: rgba(255, 255, 255, 0.03); 
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  display: flex;
+  flex-direction: column;
+  font-family: sans-serif;
+  transition: width 0.3s ease, padding 0.3s ease;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Brand Logo (Matches Login Logo) */
+.brand {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 40px;
+  padding-left: 10px;
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+}
+
+/* Menu Items */
+.navItem {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  text-decoration: none;
+  color: #0f1010; /* Light gray */
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.navItem:hover {
+  background-color: rgba(0, 200, 255, 0.15); /* Cyan tint */
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(0, 198, 255, 0.1);
+}
+
+.navText {
+  margin-left: 15px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  white-space: nowrap; 
+}
+
+/* Profile Section */
+.profileBox {
+  margin-top: auto;
+  padding: 12px 10px;
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  transition: background 0.3s ease;
+  cursor: pointer;
+  color: rgb(96, 96, 96);
+  text-decoration: none;
+}
+
+.profileBox:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Avatar Badge */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 10px rgba(0, 114, 255, 0.4); 
+  flex-shrink: 0; 
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Tablets)
+   ========================================= */
+@media (max-width: 965px) {
+  .sidebar {
+    width: 80px; 
+    padding: 20px 10px;
+    align-items: center;
+  }
+
+  .brand {
+    font-size: 1.2rem;
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .navItem {
+    justify-content: center;
+    padding: 12px;
+  }
+
+  /* Hide text initially on tablet */
+  .navText,
+  .profileBox span {
+    display: none;
+  }
+
+  /* Expand on Hover - ONLY for devices that have a mouse (prevents mobile touch bugs) */
+  @media (hover: hover) and (pointer: fine) {
+    .sidebar:hover {
+      width: 250px;
+      align-items: stretch;
+      padding: 20px;
+    }
+
+    .sidebar:hover .brand {
+      font-size: 1.8rem;
+      text-align: left;
+      padding-left: 10px;
+    }
+
+    .sidebar:hover .navItem {
+      justify-content: flex-start;
+    }
+
+    .sidebar:hover .navText,
+    .sidebar:hover .profileBox span {
+      display: inline-block;
+      animation: fadeIn 0.3s forwards;
+    }
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Mobile Phones)
+   ========================================= */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 70px; /* Thinner for mobile to give the feed more room */
+    padding: 15px 5px;
+  }
+
+  .brand {
+    font-size: 1rem; /* Smaller logo */
+    margin-bottom: 30px;
+  }
+
+  .navItem {
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  
+  .profileBox {
+    padding: 10px 5px;
+    justify-content: center;
+  }
+
+  /* Strictly hide the name next to the avatar and nav text on mobile */
+  .profileBox span, 
+  .navText {
+    display: none !important;
+  }
+  
+  /* Disable the slide effect on mobile so it doesn't look glitchy when tapped */
+  .navItem:hover {
+    transform: none; 
+  }
+}
+
+/* Animation to smoothly reveal text when expanding */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,558 @@
+/* =========================================
+   1. FEED & POST STYLES (Clean Light Mode)
+   ========================================= */
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; 
+  padding: 20px;
+  gap: 15px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 680px; 
+  box-sizing: border-box;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.feed::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 20px;
+  padding: 1.8rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  color: #333333; /* Dark text so it is visible! */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-color: rgba(0, 198, 255, 0.4);
+}
+
+.caption {
+  margin-bottom: 1.2rem;
+}
+
+.username {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0072ff;
+  margin-bottom: 1rem;
+  background-color: rgba(0, 114, 255, 0.08);
+  border: 1px solid rgba(0, 114, 255, 0.15);
+  padding: 6px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.username:hover {
+  background-color: rgba(0, 114, 255, 0.15);
+  box-shadow: 0 0 10px rgba(0, 114, 255, 0.1);
+}
+
+.content {
+  font-size: 1.05rem;
+  color: #444444; /* Dark gray for highly readable posts */
+  line-height: 1.7;
+  word-wrap: break-word;
+  letter-spacing: 0.3px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.actions button {
+  background: #f8f9fa;
+  color: #555555;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actions button:hover {
+  background: #e2e6ea;
+  color: #111111;
+  border-color: #d3d9df;
+  transform: scale(1.02);
+}
+
+.postLink {
+  color: #0072ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.postLink:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   2. PROFILE HEADER & CREATE POST BOX
+   ========================================= */
+
+.profileHeaderCard {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 20px;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* This fixes your Avatar perfectly */
+.profileAvatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2.5rem;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.profileInfo h2 {
+  margin: 0 0 5px 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #111111;
+}
+
+.profileInfo span {
+  color: #0072ff;
+  font-size: 1rem;
+  font-weight: 600;
+  background: rgba(0, 114, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 15px;
+}
+
+.createPostContainer {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.postInputWrapper {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.postInput {
+  width: 100%;
+  min-height: 80px; 
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  background: #f9f9f9;
+  color: #111111;
+  font-size: 1.1rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.postInput:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #00c6ff;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.15);
+}
+
+.postInput::placeholder {
+  color: #888888;
+  font-size: 1.1rem;
+}
+
+.postBoxFooter {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.postButton {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 114, 255, 0.3);
+}
+
+.postButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 114, 255, 0.4);
+}
+
+
+/* =========================================
+   3. SEARCH BAR STYLES
+   ========================================= */
+
+.searchContainer {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid #eaeaea;
+  background: #ffffff;
+  color: #333333;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #0072ff;
+  box-shadow: 0 0 12px rgba(0, 114, 255, 0.15);
+}
+
+.searchResults {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+  margin-top: 10px;
+  max-height: 350px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  scrollbar-width: none; 
+}
+.searchResults::-webkit-scrollbar { display: none; }
+
+.searchResultItem {
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  color: #333333;
+  font-weight: 500;
+  border-bottom: 1px solid #f5f5f5;
+}
+.searchResultItem:hover {
+  background: #f0f8ff; 
+  color: #0072ff;
+}
+
+.avatarSmall {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   4. RESPONSIVE DESIGN (Mobile Tweaks)
+   ========================================= */
+
+@media (max-width: 768px) {
+  .feed {
+    padding: 15px 10px;
+  }
+  .card, .createPostContainer, .profileHeaderCard {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+  .actions button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/*auth css*/
+
+/* =========================================
+   5. AUTHENTICATION PAGES (Light Theme)
+   ========================================= */
+
+.authContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.authCard {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  padding: 45px 40px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.authCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.authInput {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  background: #f9f9f9;
+  color: #333333;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.authInput:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #0072ff;
+  box-shadow: 0 0 12px rgba(0, 114, 255, 0.15);
+}
+
+.authInput::placeholder {
+  color: #888888;
+}
+
+/* Login Blue/Cyan Colors */
+.authLogo {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 35px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+
+.authButton {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 114, 255, 0.2);
+}
+
+.authButton:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 114, 255, 0.3);
+}
+
+.authText { 
+  color: #666666; 
+  margin-top: 25px; 
+}
+
+.authLink { 
+  color: #0072ff; 
+  text-decoration: none; 
+  font-weight: bold; 
+}
+.authLink:hover {
+  text-decoration: underline;
+}
+
+/* Signup Pink/Orange Colors */
+.signupLogo {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 35px;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.signupButton {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 65, 108, 0.2);
+}
+
+.signupButton:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(255, 65, 108, 0.3);
+}
+
+.signupLink { 
+  color: #ff4b2b; 
+  text-decoration: none; 
+  font-weight: bold; 
+}
+.signupLink:hover {
+  text-decoration: underline;
+}
+
+/* Auth Mobile Responsiveness */
+@media (max-width: 768px) {
+  .authCard {
+    padding: 35px 25px;
+  }
+}
+
+/*Comment section */
+/* =========================================
+   6. COMMENTS SECTION
+   ========================================= */
+
+.commentsSection {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.commentList {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: none;
+}
+
+.commentItem {
+  background: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #333333;
+}
+
+.commentUser {
+  font-weight: 700;
+  color: #0072ff;
+  margin-right: 8px;
+  cursor: pointer;
+}
+.commentUser:hover {
+  text-decoration: underline;
+}
+
+.commentInputWrapper {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.commentInput {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: 1px solid #e0e0e0;
+  background: #ffffff;
+  outline: none;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.commentInput:focus {
+  border-color: #00c6ff;
+  box-shadow: 0 0 8px rgba(0, 198, 255, 0.15);
+}
+
+.commentBtn {
+  background: #0072ff;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 0 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.commentBtn:hover {
+  background: #00c6ff;
+  transform: scale(1.05);
+}
