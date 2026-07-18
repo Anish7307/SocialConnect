@@ -37,7 +37,7 @@ function Signup() {
       alert("Welcome to Social! Please log in.");
       navigate('/login');
     } catch (err) {
-      alert(err.response?.data || "Signup failed. Username or Email might be taken.");
+      alert("Signup failed. Username or Email might be taken.");
     }
   };
 
