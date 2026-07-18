@@ -31,7 +31,7 @@ import Container from './components/propchildren';
 import Posts from './pages/home';
 import Profile from './pages/profile';
 import Login from './pages/login';
-import Signup from './pages/signup';
+import Signup from './pages/Signup';
 
 function App() {
   const [currentUser, setCurrentUser] = useState(null);
