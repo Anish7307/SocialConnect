@@ -149,7 +149,7 @@
    ========================================= */
 @media (max-width: 768px) {
   .sidebar {
-    width: 70px; /* Thinner for mobile to give the feed more room */
+    width: 50px; /* Thinner for mobile to give the feed more room */
     padding: 15px 5px;
   }
 
