@@ -28,7 +28,7 @@ function Signup() {
 
     try {
       // 2. Included email in the data sent to the backend
-      await axios.post('http://localhost:5000/signup', {
+      await axios.post('https://socialconnect-qd0u.onrender.com/signup', {
         username: formData.username,
         email: formData.email,
         password: formData.password

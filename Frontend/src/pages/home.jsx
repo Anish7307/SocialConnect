@@ -41,7 +41,7 @@ function Posts({ showSearch, currentUser }) {
 
   const getpost = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/");
+      const res = await axios.get("https://socialconnect-qd0u.onrender.com/");
       setPost(res.data);
     } catch (err) {
       console.error("Error fetching posts:", err);
@@ -59,7 +59,7 @@ function Posts({ showSearch, currentUser }) {
     
     if (query.length > 0) {
       try {
-        const res = await axios.get(`http://localhost:5000/search/${query}`);
+        const res = await axios.get(`https://socialconnect-qd0u.onrender.com/search/${query}`);
         if (res.data && res.data.username) {
           setSearchResults([res.data]); 
         } else {
@@ -82,7 +82,7 @@ function Posts({ showSearch, currentUser }) {
     const token = localStorage.getItem('token');
     if (window.confirm("Are you sure you want to delete this post?")) {
       try {
-        await axios.delete(`http://localhost:5000/post/${postId}`, {
+        await axios.delete(`https://socialconnect-qd0u.onrender.com/post/${postId}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         getpost(); 
@@ -95,7 +95,7 @@ function Posts({ showSearch, currentUser }) {
   const handleUpdatePost = async (postId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.put(`http://localhost:5000/post/${postId}`, { content: editContent }, {
+      await axios.put(`https://socialconnect-qd0u.onrender.com/post/${postId}`, { content: editContent }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setEditingPostId(null);
@@ -110,7 +110,7 @@ function Posts({ showSearch, currentUser }) {
     const token = localStorage.getItem('token');
     if (!token) return alert("You must be logged in to like a post.");
     try {
-      await axios.post(`http://localhost:5000/post/${postId}/like`, {}, {
+      await axios.post(`https://socialconnect-qd0u.onrender.com/post/${postId}/like`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       getpost(); 
@@ -121,7 +121,7 @@ function Posts({ showSearch, currentUser }) {
     const token = localStorage.getItem('token');
     if (!token) return alert("You must be logged in to dislike a post.");
     try {
-      await axios.post(`http://localhost:5000/post/${postId}/dislike`, {}, {
+      await axios.post(`https://socialconnect-qd0u.onrender.com/post/${postId}/dislike`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       getpost(); 

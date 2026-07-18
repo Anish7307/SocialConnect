@@ -14,7 +14,7 @@ function Login({ setCurrentUser }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:5000/login', formData);
+      const res = await axios.post('https://socialconnect-qd0u.onrender.com/login', formData);
       
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('username', formData.username);
