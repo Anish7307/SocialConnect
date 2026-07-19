@@ -37,7 +37,7 @@ function Comments({ postId, currentUser }) {
       setComments([...comments, res.data]);
       setNewComment('');
     } catch (err) {
-      alert("Failed to add comment");
+      alert(" Please Login to add comment");
     }
   };
 
