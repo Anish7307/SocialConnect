@@ -4,7 +4,7 @@ import axios from "axios";
 import Posttime from '../components/posttime';
 import styles from '../App.module.css';
 import Navbar from '../components/navbar';
-
+import Comments from '../components/comments'
 function Profile({ currentUser }) {
   const { username } = useParams();
   const [post, setPost] = useState([]);
@@ -14,6 +14,8 @@ function Profile({ currentUser }) {
   const [newPostContent, setNewPostContent] = useState("");
   const [editingPostId, setEditingPostId] = useState(null);
   const [editContent, setEditContent] = useState("");
+   
+  const [activeCommentPostId, setActiveCommentPostId] = useState(null);
 
   const navigate = useNavigate();
 
@@ -208,8 +210,11 @@ function Profile({ currentUser }) {
                   <div className={styles.actions}>
                     <button onClick={() => handleLike(p._id)}>❤️ {p.likes?.length || 0}</button>
                     <button onClick={() => handleDislike(p._id)}>😒 {p.dislikes?.length || 0}</button>
-                    <button onClick={() => handleShare(username)}>🔗 Share</button>
-                    
+                   <button onClick={() => setActiveCommentPostId(activeCommentPostId === p._id ? null : p._id)}>
+  💬 {p.commentsCount || 'Comment'}
+</button>{activeCommentPostId === p._id && (
+  <Comments postId={p._id} currentUser={currentUser} />
+)}
                     {isOwner && (
                       <>
                         <button onClick={() => { setEditingPostId(p._id); setEditContent(p.content); }}>✏️ Edit</button>

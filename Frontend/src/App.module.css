@@ -556,3 +556,56 @@
   background: #00c6ff;
   transform: scale(1.05);
 }
+/* comment section */
+.commentsSection {
+  margin-top: 15px;
+  padding: 15px;
+  border-top: 1px solid #eee;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.comment {
+  margin-bottom: 10px;
+  padding: 8px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.commentForm {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.commentInput {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  outline: none;
+}
+
+.postCommentBtn {
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.deleteCommentBtn {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: #ff4b2b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}

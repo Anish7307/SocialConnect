@@ -19,7 +19,7 @@ app.use('',require('../src/model/MakePost'));
 
 app.use('', loginRouter);
 app.use('', require('./controller/signup'));
-
+app.use('',require('./comment'))
 
 app.get("/search/:username", async(req,res)=>{
     try{

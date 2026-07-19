@@ -4,10 +4,10 @@ import axios from "axios";
 import Posttime from '../components/posttime';
 import styles from '../App.module.css';
 import Navbar from '../components/navbar';
-
+import Comments from '../components/comments'
 function Posts({ showSearch, currentUser }) {
   const [post, setPost] = useState([]);
-  
+  const [activeCommentPostId, setActiveCommentPostId] = useState(null);
   // Search States
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
@@ -209,7 +209,12 @@ function Posts({ showSearch, currentUser }) {
                 <div className={styles.actions}>
                   <button onClick={() => handleLike(p._id)}>❤️ {p.likes?.length || 0}</button>
                   <button onClick={() => handleDislike(p._id)}>😒 {p.dislikes?.length || 0}</button>
-                  <button onClick={() => handleShare(postUsername)}>🔗 Share</button>
+                 <button onClick={() => setActiveCommentPostId(activeCommentPostId === p._id ? null : p._id)}>
+  💬 {p.commentsCount || 'Comment'}
+</button>
+{activeCommentPostId === p._id && (
+  <Comments postId={p._id} currentUser={currentUser} />
+)}
                   
                   {isOwner && (
                     <>
